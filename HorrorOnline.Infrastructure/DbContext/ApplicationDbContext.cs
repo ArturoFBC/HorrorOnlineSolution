@@ -20,8 +20,7 @@ namespace HorrorOnline.Infrastructure.DbContext
 
         public ApplicationDbContext(DbContextOptions options, IHttpContextAccessor accessor) : base(options)
         {
-            var conn = Database.GetDbConnection() as SqlConnection;
-            conn.AccessToken = accessor.HttpContext.Request.Headers["X-MS-TOKEN-AAD-ACCESS-TOKEN"];
+
         }
 
         protected override void OnModelCreating(ModelBuilder builder)

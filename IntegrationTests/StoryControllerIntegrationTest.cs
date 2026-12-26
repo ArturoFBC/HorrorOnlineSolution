@@ -21,7 +21,7 @@ namespace IntegrationTests
         [Theory]
         [InlineData("/Story/SearchForm", "form")]
         [InlineData("/Story/Create", "form")]
-        [InlineData("/Story/Details", "div.story-card")]
+        [InlineData("/Story/Details/c0013a01-dd66-48f0-833b-a68accc35327", "div.story-card")]
         [InlineData("/Story/Index", "div.story-card")]
         public async Task Actions_ToReturnView(string route, string expectedElement)
         {

@@ -55,6 +55,7 @@ nunit-*.xml
 
 # Visual Studio 2015/2017 cache/options directory
 .vs/
+HorrorOnlineSolution/.vs
 
 # Files built by Visual Studio
 *_i.c
@@ -146,3 +147,4 @@ _pkginfo.txt
 
 # Backup folder for Package Reference Convert tool in Visual Studio 2017
 MigrationBackup/
+*.pubxml.user
