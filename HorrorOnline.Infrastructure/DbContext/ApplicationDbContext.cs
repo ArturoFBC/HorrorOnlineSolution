@@ -1,9 +1,9 @@
 ﻿using HorrorOnline.Core.Domain.Entities;
 using HorrorOnline.Core.Domain.Entities.IdentityEntities;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection;
 using System.Text.Json;
 
 namespace HorrorOnline.Infrastructure.DbContext
@@ -18,9 +18,8 @@ namespace HorrorOnline.Infrastructure.DbContext
 
         public virtual DbSet<BookMark> BookMarks { get; set; }
 
-        public ApplicationDbContext(DbContextOptions options, IHttpContextAccessor accessor) : base(options)
+        public ApplicationDbContext(DbContextOptions options) : base(options)
         {
-
         }
 
         protected override void OnModelCreating(ModelBuilder builder)
@@ -72,31 +71,38 @@ namespace HorrorOnline.Infrastructure.DbContext
 
         private static void SeedData(ModelBuilder modelBuilder)
         {
-            //Seed data
-            DeserializeFromFile<Tag>("tags.json", modelBuilder);
+            //Seed data comes from JSON files embedded in this assembly (SeedData/*.json),
+            //so it does not depend on the process working directory.
+            DeserializeFromEmbeddedJson<Tag>("tags.json", modelBuilder);
 
-            string storiesJson = File.ReadAllText("stories.json");
-            List<Story> stories = JsonSerializer.Deserialize<List<Story>>(storiesJson);
-
-            stories.ForEach(story => story.Text = story.Text.Replace("\\n", "\n"));
+            List<Story> stories = DeserializeFromEmbeddedJson<Story>("stories.json");
 
             foreach (Story story in stories)
             {
+                story.Text = story.Text?.Replace("\\n", "\n");
                 modelBuilder.Entity<Story>().HasData(story);
             }
 
-            DeserializeFromFile<StoryTag>("storyTag.json", modelBuilder);
+            DeserializeFromEmbeddedJson<StoryTag>("storyTag.json", modelBuilder);
 
-            DeserializeFromFile<ApplicationUser>("users.json", modelBuilder);
+            DeserializeFromEmbeddedJson<ApplicationUser>("users.json", modelBuilder);
         }
 
-        private static void DeserializeFromFile<T>(string fileName, ModelBuilder modelBuilder) where T : class
+        private static void DeserializeFromEmbeddedJson<T>(string fileName, ModelBuilder modelBuilder) where T : class
         {
-            string dataJson = File.ReadAllText(fileName);
-            List<T> dataEntries = JsonSerializer.Deserialize<List<T>>(dataJson);
-
-            foreach (T dataEntry in dataEntries)
+            foreach (T dataEntry in DeserializeFromEmbeddedJson<T>(fileName))
                 modelBuilder.Entity<T>().HasData(dataEntry);
+        }
+
+        private static List<T> DeserializeFromEmbeddedJson<T>(string fileName)
+        {
+            string resourceName = $"HorrorOnline.Infrastructure.SeedData.{fileName}";
+
+            using Stream? stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName)
+                ?? throw new InvalidOperationException($"Embedded seed resource '{resourceName}' was not found.");
+
+            return JsonSerializer.Deserialize<List<T>>(stream)
+                ?? throw new InvalidOperationException($"Embedded seed resource '{resourceName}' did not contain a valid JSON list.");
         }
     }
 }

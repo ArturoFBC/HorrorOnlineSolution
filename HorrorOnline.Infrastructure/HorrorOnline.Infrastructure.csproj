@@ -21,4 +21,12 @@
     <ProjectReference Include="..\HorrorOnline.Core\HorrorOnline.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Remove="SeedData\*.json" />
+    <EmbeddedResource Include="SeedData\stories.json" LogicalName="HorrorOnline.Infrastructure.SeedData.stories.json" />
+    <EmbeddedResource Include="SeedData\tags.json" LogicalName="HorrorOnline.Infrastructure.SeedData.tags.json" />
+    <EmbeddedResource Include="SeedData\storyTag.json" LogicalName="HorrorOnline.Infrastructure.SeedData.storyTag.json" />
+    <EmbeddedResource Include="SeedData\users.json" LogicalName="HorrorOnline.Infrastructure.SeedData.users.json" />
+  </ItemGroup>
+
 </Project>
