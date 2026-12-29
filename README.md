@@ -2,7 +2,7 @@
 
 A web platform for reading and publishing horror short stories, built with **ASP.NET Core MVC (.NET 9)**, **Entity Framework Core** and **SQL Server**.
 
-**Live demo:** [horroronline.tryasp.net](http://horroronline.tryasp.net/)
+**Live demo:** [horroronline-e4dadscyhggwf2g3.spaincentral-01.azurewebsites.net](https://horroronline-e4dadscyhggwf2g3.spaincentral-01.azurewebsites.net/) — hosted on Azure; it may take ~60 seconds to wake up on the first visit.
 
 Personal project built to consolidate the ASP.NET Core stack, clean separation of concerns and automated testing after 14 years working mainly with C# and Unity.
 
